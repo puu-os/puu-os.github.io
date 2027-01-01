@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="puu-os-logo.ico">
+  <link rel="stylesheet" href="style.css">
+  <title>Build and install · Puu OS</title>
+</head>
+<body>
+  <nav aria-label="Main">
+    <a class="brand" href="index.html">
+      <img src="puu-os-logo.svg" width="50" height="50" alt=""> Puu OS
+    </a>
+    <a href="guide.html">Guide</a>
+    <a href="https://github.com/puu-os/bootc">Source</a>
+  </nav>
+  <main>
+    <h1>Build and install Puu OS</h1>
+    <p>Use GNU Make on Linux. See the
+      <a href="https://github.com/puu-os/bootc/blob/main/Dockerfile">builder Dockerfile</a>
+      for host packages. On macOS, use <code>gmake</code> and add
+      <code>PUU_CONTAINER=docker</code> or <code>PUU_CONTAINER=container</code>
+      to the build command for Docker or Apple container.</p>
+    <pre><code>git clone https://github.com/puu-os/bootc.git
+cd bootc
+make help</code></pre>
+    <h2 id="boards">Choose a board</h2>
+    <p>Run <code>make list</code> for board names.
+      <code>make help BOARD=puu-gnome-x64</code> shows the targets, options
+      and update image reference for that board.</p>
+    <table>
+      <thead>
+        <tr><th>Variant</th><th>x86-64</th><th>ARM64</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Core</th><td>puu-core-x64</td><td>puu-core-arm64</td></tr>
+        <tr><th>GNOME</th><td>puu-gnome-x64</td><td>puu-gnome-arm64</td></tr>
+      </tbody>
+    </table>
+    <p>Both variants produce an OCI archive (<code>image.tar</code>) and
+      <code>image.manifest</code>. Choose GNOME for a live ISO.</p>
+    <h2 id="build">Build a live image</h2>
+    <p>This example builds an unsigned x86-64 GNOME image. For ARM64,
+      replace <code>puu-gnome-x64</code> with <code>puu-gnome-arm64</code>.</p>
+    <pre><code>make build BOARD=puu-gnome-x64 PUU_COSIGN_KEY_CMD=</code></pre>
+    <p>Find <code>puu-gnome-x64.iso</code> in
+      <code>build/puu-gnome-x64/images/</code>. Builds do not publish images.
+      See the <a href="https://github.com/puu-os/bootc#signing">signing instructions</a>
+      to use your own keys.</p>
+    <h2 id="install">Install from USB</h2>
+    <p><strong>Back up both drives first.</strong> Writing the ISO erases the
+      USB drive. Starting the installer erases the selected installation disk.</p>
+    <ol>
+      <li>Write the ISO to the whole USB device, not a partition.</li>
+      <li>Boot the USB drive in UEFI mode and open a terminal in the live session.</li>
+      <li>Run <code>sudo puu-install</code>. Check the target drive path and
+        capacity on the review screen before starting the installation.</li>
+    </ol>
+    <p>See the <a href="https://github.com/puu-os/install#run-the-installer">installer guide</a>
+      for offline sources and configuration options.</p>
+  </main>
+  <footer>
+    <a href="artwork.html">Artwork</a> © 2027 Jarkko Sakkinen
+    (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).<br>
+    IBM Plex © 2017 IBM Corp. (<a href="fonts/OFL.txt">SIL OFL 1.1</a>).
+  </footer>
+</body>
+</html>

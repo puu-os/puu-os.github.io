@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="puu-os-logo.ico">
+  <link rel="stylesheet" href="style.css">
+  <title>Puu OS</title>
+  <meta name="description" content="Build a headless or GNOME bootc image for x86-64 or ARM64.">
+</head>
+<body>
+  <header class="brand">
+    <img src="puu-os-logo.svg" width="96" height="96" alt="">
+    <div>
+      <h1>Puu OS</h1>
+      <p>Linux images for x86-64 and ARM64, built with bootc.</p>
+    </div>
+  </header>
+  <main class="home">
+    <div>
+      <p>Choose <strong>Core</strong> for a headless system or
+        <strong>GNOME</strong> for a desktop with a live installer.
+        Both include K3s, Open WebUI and LiteLLM. No inference model is
+        enabled by default.</p>
+
+      <h2>Build an image</h2>
+      <p>From the <a href="https://github.com/puu-os/bootc">bootc repository</a>
+        on Linux, build an unsigned x86-64 Core image:</p>
+      <pre><code>make build BOARD=puu-core-x64 \
+  PUU_COSIGN_KEY_CMD=</code></pre>
+      <p>See the <a href="guide.html">build and installation guide</a>
+        for prerequisites, macOS builds and live USB media.</p>
+
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="guide.html#boards">Boards and image formats</a></li>
+        <li><a href="https://github.com/puu-os/bootc#build-inputs">Build inputs</a>
+          and <a href="https://github.com/puu-os/bootc#signing">signing</a></li>
+        <li><a href="https://github.com/puu-os/install#configuration-reference">Installer configuration</a></li>
+        <li><a href="https://github.com/puu-os/bootc#tpm-and-fido2">TPM and FIDO2</a></li>
+      </ul>
+    </div>
+    <img src="lakeshore.svg" width="640" height="640"
+         alt="Three trees on a lakeshore facing a red cabin in the evening sun.">
+  </main>
+  <footer>
+    <a href="artwork.html">Artwork</a> © 2027 Jarkko Sakkinen
+    (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).<br>
+    IBM Plex © 2017 IBM Corp. (<a href="fonts/OFL.txt">SIL OFL 1.1</a>).
+  </footer>
+</body>
+</html>
