@@ -24,8 +24,9 @@
         enabled by default.</p>
 
       <h2>Build an image</h2>
-      <p>From the <a href="https://github.com/puu-os/bootc">bootc repository</a>
-        on Linux, build an unsigned x86-64 Core image:</p>
+      <p>On Linux, clone <a href="https://github.com/puu-os/br2-external">br2-external</a>
+        alongside <a href="https://github.com/puu-os/bootc">bootc</a>.
+        From <code>bootc</code>, build an unsigned x86-64 Core image:</p>
       <pre><code>make build BOARD=puu-core-x64 \
   PUU_COSIGN_KEY_CMD=</code></pre>
       <p>See the <a href="guide.html">build and installation guide</a>

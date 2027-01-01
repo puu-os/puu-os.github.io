@@ -22,9 +22,12 @@
       for host packages. On macOS, use <code>gmake</code> and add
       <code>PUU_CONTAINER=docker</code> or <code>PUU_CONTAINER=container</code>
       to the build command for Docker or Apple container.</p>
-    <pre><code>git clone https://github.com/puu-os/bootc.git
+    <pre><code>git clone https://github.com/puu-os/br2-external.git
+git clone https://github.com/puu-os/bootc.git
 cd bootc
 make help</code></pre>
+    <p>To use a different checkout or test uncommitted changes, see
+      <a href="https://github.com/puu-os/bootc#build-inputs">Build inputs</a>.</p>
     <h2 id="boards">Choose a board</h2>
     <p>Run <code>make list</code> for board names.
       <code>make help BOARD=puu-gnome-x64</code> shows the targets, options
@@ -44,8 +47,9 @@ make help</code></pre>
     <p>This example builds an unsigned x86-64 GNOME image. For ARM64,
       replace <code>puu-gnome-x64</code> with <code>puu-gnome-arm64</code>.</p>
     <pre><code>make build BOARD=puu-gnome-x64 PUU_COSIGN_KEY_CMD=</code></pre>
-    <p>Find <code>puu-gnome-x64.iso</code> in
-      <code>build/puu-gnome-x64/images/</code>. Builds do not publish images.
+    <p>For this example, the ISO is
+      <code>build/puu-gnome-x64/images/puu-gnome-x64.iso</code>.
+      Builds do not publish images.
       See the <a href="https://github.com/puu-os/bootc#signing">signing instructions</a>
       to use your own keys.</p>
     <h2 id="install">Install from USB</h2>
