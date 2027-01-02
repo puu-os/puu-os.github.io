@@ -8,12 +8,12 @@ to software or fonts.
 
 The wordmark and Lakeshore illustration use the same tree mark. IBM Plex
 Sans and IBM Plex Mono (embedded in the wordmark) are © 2017 IBM Corp.,
-licensed under the [SIL Open Font License 1.1](fonts/OFL.txt).
+licensed under the [SIL Open Font License 1.1](src/fonts/OFL.txt).
 
-| Artwork                         | Copyright         | License      | Scope                     |
-| ------------------------------- | ----------------- | ------------ | ------------------------- |
-| [Tree mark](puu-os-logo.svg)    | © 2027 Opinsys Oy | CC-BY-SA-4.0 | Vector mark               |
-| [Tree mark](puu-os-logo.png)    | © 2027 Opinsys Oy | CC-BY-SA-4.0 | Raster mark               |
-| [Browser icon](puu-os-logo.ico) | © 2027 Opinsys Oy | CC-BY-SA-4.0 | Tree icon                 |
-| [Puu OS](puu-os.svg)            | © 2027 Opinsys Oy | CC-BY-SA-4.0 | Wordmark layout and trees |
-| [Lakeshore](lakeshore.svg)      | © 2027 Opinsys Oy | CC-BY-SA-4.0 | Illustration              |
+| Artwork                             | Copyright         | License      | Scope                     |
+| ----------------------------------- | ----------------- | ------------ | ------------------------- |
+| [Tree mark](src/puu-os-logo.svg)    | © 2027 Opinsys Oy | CC-BY-SA-4.0 | Vector mark               |
+| [Tree mark](src/puu-os-logo.png)    | © 2027 Opinsys Oy | CC-BY-SA-4.0 | Raster mark               |
+| [Browser icon](src/puu-os-logo.ico) | © 2027 Opinsys Oy | CC-BY-SA-4.0 | Tree icon                 |
+| [Puu OS](src/puu-os.svg)            | © 2027 Opinsys Oy | CC-BY-SA-4.0 | Wordmark layout and trees |
+| [Lakeshore](src/lakeshore.svg)      | © 2027 Opinsys Oy | CC-BY-SA-4.0 | Illustration              |

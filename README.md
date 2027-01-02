@@ -1,15 +1,19 @@
 # Puu OS website
 
-Open [index.html](index.html) in a browser. No build step is required.
-The repository includes the [build and installation guide](guide.html),
-artwork and IBM Plex fonts.
+[Eleventy](https://www.11ty.dev/) builds [puu-os.landstrip.io][site] from
+`src/`. Edit the Nunjucks pages there and the shared layout in
+`src/_includes/page.njk`. See [ARTWORK.md](ARTWORK.md) for asset licenses.
 
-For an HTTP preview, run this command from the repository root with Python 3:
+## Preview
+
+Use Node.js 24 and npm. From the repository root, run:
 
 ```sh
-python3 -m http.server --bind 127.0.0.1
+npm ci
+npm start
 ```
 
-Then open <http://127.0.0.1:8000/>.
+Open <http://localhost:8080/>. To build without starting the server, run
+`npm run build`. The output goes to `dist/` and is not committed.
 
-See [ARTWORK.md](ARTWORK.md) for copyright and licensing.
+[site]: https://puu-os.landstrip.io/

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="puu-os-logo.ico">
+  <link rel="stylesheet" href="style.css">
+  <link rel="canonical" href="{{ siteUrl }}{{ page.url }}">
+  <title>{{ title | escape }}</title>
+  {%- if description %}
+  <meta name="description" content="{{ description | escape }}">
+  {%- endif %}
+</head>
+<body>
+  {%- if page.url != "/" %}
+  <nav aria-label="Main">
+    <a class="brand" href="index.html">
+      <img src="puu-os-logo.svg" width="50" height="50" alt=""> Puu OS
+    </a>
+    <a href="guide.html">Guide</a>
+    <a href="https://github.com/puu-os/bootc">Source</a>
+  </nav>
+  {%- endif %}
+  {{ content | trim | safe }}
+  <footer>
+    <a href="artwork.html">Artwork</a> © 2027 Opinsys Oy
+    (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).<br>
+    IBM Plex © 2017 IBM Corp. (<a href="fonts/OFL.txt">SIL OFL 1.1</a>).
+  </footer>
+</body>
+</html>
