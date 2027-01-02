@@ -16,4 +16,14 @@ npm start
 Open <http://localhost:8080/>. To build without starting the server, run
 `npm run build`. The output goes to `dist/` and is not committed.
 
+## Publish
+
+In **Settings → Pages**, select **GitHub Actions** as the source. Point the
+DNS CNAME for `puu-os.landstrip.io` to `puu-os.github.io` and set
+`puu-os.landstrip.io` as the custom domain in Pages.
+
+The [Pages workflow](.github/workflows/publish-site.yml) builds and deploys
+`dist/` on pushes to `main`. To redeploy manually, run **Publish Puu OS site**
+from `main` in the Actions tab.
+
 [site]: https://puu-os.landstrip.io/
