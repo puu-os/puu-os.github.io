@@ -32,15 +32,14 @@ make help</code></pre>
     <p>Both variants produce an OCI archive (<code>image.tar</code>) and
       <code>image.manifest</code>. Neither includes the installer.</p>
     <h2 id="build">Build a live image</h2>
-    <p>Build both editions and supply a trusted
-      <a href="https://github.com/puu-os/install">installer AppImage</a>
-      with edition selection. Use the same build backend for all three commands.
-      For ARM64, replace <code>x64</code> with <code>arm64</code> throughout.</p>
-    <pre><code>make build BOARD=puu-core-x64 PUU_EXTERNAL_COMMIT_ID= PUU_COSIGN_KEY_CMD=
-make build BOARD=puu-gnome-x64 PUU_EXTERNAL_COMMIT_ID= PUU_COSIGN_KEY_CMD=
-make live BOARD=puu-core-x64 \
-  PUU_INSTALL_APPIMAGE=../install/artifacts/puu-install-linux-x64.AppImage</code></pre>
-    <p>This unsigned example uses the local external tree and produces
+    <p>Use the same build backend for all three commands. For ARM64, replace
+      <code>x64</code> with <code>arm64</code> throughout.</p>
+    <pre><code>make build BOARD=puu-core-x64 PUU_COSIGN_KEY_CMD=
+make build BOARD=puu-gnome-x64 PUU_COSIGN_KEY_CMD=
+make live BOARD=puu-core-x64</code></pre>
+    <p><code>make live</code> downloads and verifies the installer for the
+      selected architecture. <code>PUU_INSTALL_VERSION</code> defaults to
+      <code>1.4.3</code>. This unsigned example produces
       <code>build/puu-core-x64/images/puu-live-x64.iso</code>.
       Builds do not publish images.
       See the <a href="https://github.com/puu-os/bootc#signing">signing instructions</a>
